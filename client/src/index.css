@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-primary: #10b981;
+  --brand-primary-hover: #059669;
+  --brand-primary-soft: rgba(16, 185, 129, 0.12);
+  --brand-accent: #f59e0b;
+}
+
+@layer utilities {
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  }
+  .card-3d:hover {
+    transform: translateY(-4px) rotateX(1.5deg) rotateY(-1.5deg);
+  }
+  .glass-panel {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+[data-cart-drop='true'] {
+  animation: cart-image-drop 780ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  animation-delay: var(--cart-drop-delay, 0ms);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+@keyframes cart-image-drop {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, -100vh, 120px) rotateX(-32deg) rotateY(18deg) scale(0.72);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(900px) translate3d(0, 8px, 18px) rotateX(6deg) rotateY(-4deg) scale(1.04);
+  }
+  86% {
+    transform: perspective(900px) translate3d(0, -3px, 0) rotateX(-2deg) rotateY(1deg) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) translate3d(0, 0, 0) rotateX(0) rotateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-cart-drop='true'] {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
